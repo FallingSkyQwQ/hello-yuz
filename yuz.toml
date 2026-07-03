@@ -1,0 +1,7 @@
+[package]
+name = "hello-yuz"
+version = "0.1.0"
+authors = ["yuz team"]
+description = "A simple hello world library for yuz"
+
+[deps]

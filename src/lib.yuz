@@ -1,0 +1,54 @@
+// hello-yuz: A simple greeting library
+
+pub fn greet(name: &str) -> String {
+    format!("Hello, {}! Welcome to yuz!", name)
+}
+
+pub fn add(a: i64, b: i64) -> i64 {
+    a + b
+}
+
+pub struct Counter {
+    value: i64,
+}
+
+impl Counter {
+    pub fn new() -> Self {
+        Counter { value: 0 }
+    }
+
+    pub fn increment(&mut self) {
+        self.value += 1;
+    }
+
+    pub fn value(&self) -> i64 {
+        self.value
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_greet() {
+        let result = greet("World");
+        assert!(result.contains("Hello"));
+        assert!(result.contains("World"));
+    }
+
+    #[test]
+    fn test_add() {
+        assert_eq!(add(2, 3), 5);
+        assert_eq!(add(-1, 1), 0);
+    }
+
+    #[test]
+    fn test_counter() {
+        let mut counter = Counter::new();
+        assert_eq!(counter.value(), 0);
+        counter.increment();
+        counter.increment();
+        assert_eq!(counter.value(), 2);
+    }
+}
